@@ -2,7 +2,8 @@
 from django import forms
 from .models import Agendamiento, Area, HorarioAtencion, Paciente, Profesional, Responsable, Servicio, Sesiones, SesionDetalle, Informe
 from django.contrib.auth.models import User
-from .models import Perfil, Responsable
+from .models import Perfil
+from .models.choices import TipoUsuario
 from django.core.validators import validate_email
 
 class AreaForm (forms.ModelForm):
@@ -18,7 +19,7 @@ class ServicioForm (forms.ModelForm):
 class RegistroForm(forms.ModelForm):
     email = forms.EmailField(required=True, validators=[validate_email])
     password = forms.CharField(widget=forms.PasswordInput())
-    tipo = forms.ChoiceField(choices=Perfil.USER_TYPES)
+    tipo = forms.ChoiceField(choices=TipoUsuario.choices)
     nro_documento = forms.CharField(max_length=20)
 
     class Meta:
@@ -52,18 +53,6 @@ class RegistroForm(forms.ModelForm):
         perfil.save()
 
         return user
-
-
-    class Meta:
-        model = User
-        fields = ['username', 'email', 'password']
-
-    def clean_email(self):
-        email = self.cleaned_data.get('email')
-        if User.objects.filter(email=email).exists():
-            raise forms.ValidationError('El correo ya está registrado.')
-        return email
-
 
 
 class PacienteForm(forms.ModelForm):
@@ -127,6 +116,19 @@ class HorarioForm (forms.ModelForm):
         }
 
 class SesionesForm(forms.ModelForm):
+    # La sección va oculta mientras "¿Tiene sesiones?" no esté marcado: sin `required` en el HTML
+    # el navegador no bloquea el envío; la validación se hace en el servidor.
+    use_required_attribute = False
+
+    def clean(self):
+        datos = super().clean()
+        total, realizadas = datos.get('cantidad_sesiones'), datos.get('cantidad_realizadas')
+        if total is not None and total < 1:
+            self.add_error('cantidad_sesiones', 'Debe haber al menos una sesión.')
+        if total is not None and realizadas is not None and realizadas > total:
+            self.add_error('cantidad_realizadas', 'No puede superar la cantidad total de sesiones.')
+        return datos
+
     class Meta:
         model = Sesiones
         fields = ['nombre', 'fecha_inicio', 'cantidad_sesiones', 'cantidad_realizadas', 'finalizado']
