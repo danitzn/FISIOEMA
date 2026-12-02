@@ -1,10 +1,20 @@
-'eval "$(ssh-agent -s)"'
-'eval "$(ssh-agent -s)".pub'
-'fisio/static/images/fisio1.jpg:Zone.Identifier'
-'fisio/static/images/fisio2.jpg:Zone.Identifier'
-'fisio/static/images/fisio3.jpg:Zone.Identifier'
-'fisio/static/images/fisio4.jpg:Zone.Identifier'
-'fisio/static/images/fisio5.jpg:Zone.Identifier'
-'fisio/static/images/fisio6.jpg:Zone.Identifier'
-'fisio/static/images/fisio7.jpg:Zone.Identifier'
-'fisio/static/images/fisio8.jpg:Zone.Identifier'
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Django
+db.sqlite3
+/staticfiles/
+/media/
+.env
+
+# Editor / SO
+.vscode/
+.idea/
+*:Zone.Identifier
+
+# Claves
+id_*
+*.pem

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Administrativo - FISIOEMA</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+    <style>
+        body {
+            background-color: #e0d7f5; /* Lila suave */
+        }
+    
+        /* Sidebar */
+        .sidebar {
+            height: 180vh;
+            background-color: #333; /* Fondo oscuro */
+            padding-top: 20px;
+        }
+        .sidebar ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .sidebar ul li {
+            padding: 15px;
+        }
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+        }
+        .sidebar ul li a:hover {
+            background-color: #6A5ACD; /* Hover lila */
+        }
+    
+        /* Acordeón */
+        .accordion-button {
+            color: white;
+            background-color: #6A5ACD; /* Lila intenso */
+            border: none;
+            text-align: left;
+            padding: 10px;
+            font-weight: bold;
+        }
+        .accordion-button:hover {
+            background-color: #5848a2; /* Hover lila más oscuro */
+        }
+        .accordion-item {
+            border: none;
+        }
+    
+        /* Contenido desplegado del acordeón */
+        .accordion-body {
+            background-color: #444; 
+            color: white; /* Texto blanco */
+            padding: 1px;
+            border-top: 1px solid #6A5ACD; /* Línea lila superior */
+        }
+        .accordion-body ul {
+            list-style: none;
+            padding: 0;
+        }
+        .accordion-body ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 8px; /* Espaciado reducido */
+            border-radius: 5px;
+            background-color: #444; 
+            display: block;
+            margin-bottom: px; /* Espaciado reducido */
+            text-align: center;
+        }
+        .accordion-body ul li a:hover {
+            background-color: #6A5ACD; /* Hover lila */
+            color: white;
+        }
+    </style>
+    
+</head>
+<body>
+    <!-- Encabezado -->
+    <header class="header bg-dark text-white p-2 d-flex justify-content-between align-items-center">
+        <!-- Logo a la izquierda -->
+        <div class="logo">
+            <a href="{% url 'home' %}">
+                <img src="{% static 'images/logofisio.png' %}" alt="Logo" class="img-fluid" style="max-height: 50px; max-width: 150px;">
+            </a>
+        </div>
+        <!-- Nombre de usuario y fecha a la derecha -->
+        <div class="text-end">
+            <span class="username">{{ user.get_full_name|default:user.username }}</span> - 
+            {% now "l, d/m/Y" %}
+        </div>
+    </header>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Barra lateral -->
+            <nav class="col-md-2 sidebar">
+                
+                <ul>
+                    <li><a href="{% url 'profesional_list' %}"><span class="icon">👤</span> Profesionales</a></li>
+                    <li><a href="{% url 'paciente_list' %}"><span class="icon">👥</span> Pacientes</a></li>
+                    <li><a href="{% url 'responsable_list' %}"><span class="icon">👤</span> Responsables</a></li>
+                    <li><a href="{% url 'servicio_list' %}"><span class="icon">💵</span> Tarifas - Servicios</a></li>
+                    <li><a href="{% url 'agendamiento_list' %}"><span class="icon">🗓️</span> Agendamientos</a></li>
+                    <li>
+                        <!-- Acordeón para Reportes Clínicos -->
+                        <div class="accordion" id="reportesClinicosAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#reportesClinicos" aria-expanded="false" aria-controls="reportesClinicos">
+                                        <span class="icon">🩺</span> Reportes Clínicos
+                                    </button>
+                                </h2>
+                                <div id="reportesClinicos" class="accordion-collapse collapse" data-bs-parent="#reportesClinicosAccordion">
+                                    <div class="accordion-body p-0">
+                                        <ul class="list-unstyled m-0">
+                                            <li><a href="{% url 'reporte_consultas' %}" class="d-block px-3 py-2">Consultas atendidas</a></li>
+                                            <li><a href="{% url 'reporte_agendamientos' %}" class="d-block px-3 py-2">Agendamientos</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <!-- Acordeón para Flujo de Caja -->
+                        <div class="accordion" id="flujoCajaAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flujoCaja" aria-expanded="false" aria-controls="flujoCaja">
+                                        <span class="icon">💰</span> Flujo de Caja
+                                    </button>
+                                </h2>
+                                <div id="flujoCaja" class="accordion-collapse collapse" data-bs-parent="#flujoCajaAccordion">
+                                    <div class="accordion-body p-0">
+                                        <ul class="list-unstyled m-0">
+                                            <li><a href="{% url 'flujo_caja_list' %}" class="d-block px-3 py-2">Ver Flujo de Caja</a></li>
+                                            <li><a href="{% url 'cobranzas' %}" class="d-block px-3 py-2">Cobranzas</a></li>
+                                            <li><a href="{% url 'pagos_profesionales' %}" class="d-block px-3 py-2">Pagos</a></li>
+                                            <li><a href="{% url 'resumen_general' %}" class="d-block px-3 py-2">Resumen General</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="{% url 'horario_list' %}"><span class="icon">📅</span> Horario de atención</a></li>
+                    <li><a href="{% url 'area_list' %}"><span class="icon">🗺️</span> Áreas</a></li>
+                    <li><a href="/admin/"><span class="icon">🔐</span> Permisos y Roles</a></li>
+                    <li><a href="/admin/"><span class="icon">⚙️</span> Configuración</a></li>
+                </ul>                
+            </nav>
+            <!-- Contenido principal -->
+            <main class="col-md-10 p-4">
+                {% block content %}
+                <!-- Aquí se insertará el contenido específico de cada vista -->
+                {% endblock %}
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
