@@ -1,6 +1,6 @@
-{% extends 'dashboard_profesional.html' %}
+{% extends 'base_profesional.html' %}
 {% load static %}
-{% block title %}Áreas de Servicio{% endblock %}
+{% block title %}Áreas de Servicio · FISIOEMA{% endblock %}
 
 
 {% block content %}
@@ -15,10 +15,10 @@
     </tr>
   </thead>
   <tbody>
-    {% for area in areas %}
+    {% for area in areasp %}
     <tr>
-      <td>{{ areap.nombre }}</td>
-      <td>{{ areap.descripcion }}</td>
+      <td>{{ area.nombre }}</td>
+      <td>{{ area.descripcion }}</td>
       <td>
         <a href="{% url 'area_detail_prof' area.pk %}" class="btn btn-info">Ver</a>
       </td>

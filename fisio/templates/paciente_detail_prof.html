@@ -1,7 +1,7 @@
-{% extends 'base_administrativo.html' %}
+{% extends 'base_profesional.html' %}
 {% load static %}
 
-{% block title %}Detalle del Paciente{% endblock %}
+{% block title %}Detalle del Paciente · FISIOEMA{% endblock %}
 
 {% block content %}
 <div class="container mt-5">
@@ -14,9 +14,8 @@
         <p><strong>Diagnóstico Médico:</strong> {{ paciente.diagnostico_medico }}</p>
 
         <div class="d-flex justify-content-between mt-4">
-            <a href="{% url 'paciente_update' paciente.id %}" class="btn btn-primary">Editar</a>
-            <a href="{% url 'paciente_delete' paciente.id %}" class="btn btn-danger">Eliminar</a>
-            <a href="{% url 'paciente_list' %}" class="btn btn-secondary">Volver a la lista</a>
+            <a href="{% url 'paciente_update_prof' paciente.id %}" class="btn btn-primary">Editar</a>
+            <a href="{% url 'paciente_list_prof' %}" class="btn btn-secondary">Volver a la lista</a>
         </div>
     </div>
 </div>

@@ -1,0 +1,7 @@
+{% load static %}
+<h1>Calendario de Pacientes</h1>
+<div id="calendar" data-events-url="{% url 'calendario_eventos' %}"></div>
+<div id="calendario-aviso" class="alert alert-warning mt-3" role="status" aria-live="polite" hidden></div>
+<script src="{% static 'vendor/fullcalendar/index.global.min.js' %}"></script>
+<script src="{% static 'vendor/fullcalendar/locales/es.global.min.js' %}"></script>
+<script src="{% static 'js/calendario.js' %}"></script>

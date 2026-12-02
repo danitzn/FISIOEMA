@@ -1,0 +1,89 @@
+/* Layout compartido de los paneles: cabecera, barra lateral y piezas comunes. */
+
+body {
+    background-color: #e0d7f5; /* Lila suave */
+}
+
+/* Cabecera */
+.header .logo img {
+    max-height: 50px;
+    max-width: 150px;
+}
+
+/* Barra lateral */
+.sidebar {
+    min-height: 100vh;
+    background-color: #333;
+    padding-top: 20px;
+}
+.sidebar ul {
+    list-style-type: none;
+    padding: 0;
+}
+.sidebar ul li {
+    padding: 15px;
+}
+.sidebar ul li a {
+    color: white;
+    text-decoration: none;
+}
+.sidebar ul li a:hover {
+    background-color: #6A5ACD; /* Hover lila */
+}
+
+/* Acordeones del menú lateral */
+.sidebar .accordion-button {
+    color: white;
+    background-color: #6A5ACD; /* Lila intenso */
+    border: none;
+    text-align: left;
+    padding: 10px;
+    font-weight: bold;
+}
+.sidebar .accordion-button:hover {
+    background-color: #5848a2; /* Hover lila más oscuro */
+}
+.sidebar .accordion-item {
+    border: none;
+}
+.sidebar .accordion-body {
+    background-color: #444;
+    color: white;
+    padding: 1px;
+    border-top: 1px solid #6A5ACD;
+}
+.sidebar .accordion-body ul {
+    list-style: none;
+    padding: 0;
+}
+.sidebar .accordion-body ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 8px;
+    border-radius: 5px;
+    background-color: #444;
+    display: block;
+    text-align: center;
+}
+.sidebar .accordion-body ul li a:hover {
+    background-color: #6A5ACD;
+    color: white;
+}
+
+/* Paginación */
+.pagination .page-link {
+    color: #6A5ACD;
+}
+
+/* Formularios */
+.form-container .form-control {
+    width: 100%;
+}
+.form-label {
+    margin-bottom: 0.5rem;
+}
+
+/* Reportes anchos (sobrescribe el .container de styles.css) */
+.container.container-wide {
+    max-width: 80%;
+}

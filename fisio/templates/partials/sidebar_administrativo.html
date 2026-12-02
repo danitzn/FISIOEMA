@@ -1,0 +1,55 @@
+<li><a href="{% url 'profesional_list' %}"><span class="icon" aria-hidden="true">👤</span> Profesionales</a></li>
+<li><a href="{% url 'paciente_list' %}"><span class="icon" aria-hidden="true">👥</span> Pacientes</a></li>
+<li><a href="{% url 'responsable_list' %}"><span class="icon" aria-hidden="true">👤</span> Responsables</a></li>
+<li><a href="{% url 'servicio_list' %}"><span class="icon" aria-hidden="true">💵</span> Tarifas - Servicios</a></li>
+<li><a href="{% url 'agendamiento_list' %}"><span class="icon" aria-hidden="true">🗓️</span> Agendamientos</a></li>
+<li>
+    <!-- Acordeón para Reportes Clínicos -->
+    <div class="accordion" id="reportesClinicosAccordion">
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#reportesClinicos" aria-expanded="false" aria-controls="reportesClinicos">
+                    <span class="icon" aria-hidden="true">🩺</span> Reportes Clínicos
+                </button>
+            </h2>
+            <div id="reportesClinicos" class="accordion-collapse collapse" data-bs-parent="#reportesClinicosAccordion">
+                <div class="accordion-body p-0">
+                    <ul class="list-unstyled m-0">
+                        <li><a href="{% url 'reporte_consultas' %}" class="d-block px-3 py-2">Consultas atendidas</a></li>
+                        <li><a href="{% url 'reporte_agendamientos' %}" class="d-block px-3 py-2">Agendamientos</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</li>
+<li>
+    <!-- Acordeón para Flujo de Caja -->
+    <div class="accordion" id="flujoCajaAccordion">
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flujoCaja" aria-expanded="false" aria-controls="flujoCaja">
+                    <span class="icon" aria-hidden="true">💰</span> Flujo de Caja
+                </button>
+            </h2>
+            <div id="flujoCaja" class="accordion-collapse collapse" data-bs-parent="#flujoCajaAccordion">
+                <div class="accordion-body p-0">
+                    <ul class="list-unstyled m-0">
+                        <li><a href="{% url 'flujo_caja_list' %}" class="d-block px-3 py-2">Ver Flujo de Caja</a></li>
+                        <li><a href="{% url 'cobranzas' %}" class="d-block px-3 py-2">Cobranzas</a></li>
+                        <li><a href="{% url 'pagos_profesionales' %}" class="d-block px-3 py-2">Pagos</a></li>
+                        <li><a href="{% url 'resumen_general' %}" class="d-block px-3 py-2">Resumen General</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</li>
+<li><a href="{% url 'horario_list' %}"><span class="icon" aria-hidden="true">📅</span> Horario de atención</a></li>
+<li><a href="{% url 'area_list' %}"><span class="icon" aria-hidden="true">🗺️</span> Áreas</a></li>
+{% if user.is_staff %}
+<li><a href="{% url 'admin:index' %}"><span class="icon" aria-hidden="true">🔐</span> Permisos y Roles</a></li>
+{% endif %}
+{% if user.is_staff %}
+<li><a href="{% url 'admin:index' %}"><span class="icon" aria-hidden="true">⚙️</span> Configuración</a></li>
+{% endif %}

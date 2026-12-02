@@ -7,72 +7,12 @@
     <title>FISIOEMA - Ingreso</title>
 
     <!-- Cargar Bootstrap para diseño -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{% static 'vendor/bootstrap/bootstrap.min.css' %}" rel="stylesheet">
     
     <!-- Cargar CSS personalizado -->
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 
-    <style>
-        body {
-            background-color: #e0d7f5; /* Lila suave */
-        }
-
-        /* Contenedor principal */
-        .main-container {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            background-color: #f5f5f5;
-        }
-
-        /* Tarjeta del formulario */
-        .form-card {
-            background-color: #fff;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            padding: 2rem;
-            max-width: 400px;
-            width: 100%;
-        }
-
-        .form-card h1 {
-            color: #6A5ACD; /* Lila oscuro */
-        }
-
-        .form-card input {
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            padding: 10px;
-        }
-
-        .form-card .btn-primary {
-            background-color: #6A5ACD;
-            border: none;
-        }
-
-        .form-card .btn-primary:hover {
-            background-color: #5a4fcf;
-        }
-
-        .form-card .btn-secondary {
-            background-color: #ddd;
-            border: none;
-            color: #333;
-        }
-
-        .form-card .btn-secondary:hover {
-            background-color: #ccc;
-        }
-
-        a {
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-    </style>
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
 </head>
 <body>
     <div class="main-container">
@@ -110,6 +50,6 @@
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
 </body>
 </html>

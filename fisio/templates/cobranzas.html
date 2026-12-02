@@ -1,6 +1,8 @@
 {% extends "base_administrativo.html" %}
+{% load static %}
+{% block title %}Cobranzas · FISIOEMA{% endblock %}
 {% block content %}
-<div class="container-fluid" style="margin-left: 0px;">
+<div class="container-fluid ms-0">
     <h2>Cobranzas</h2>
     
     <form method="get" class="mb-4">
@@ -63,7 +65,7 @@
                         <td>{{ cobro.servicio }}</td>
                         <td>{{ cobro.descripcion }}</td>
                         <td>{{ cobro.monto }}</td>
-                        <td><input type="checkbox" name="seleccionados" value="{{ cobro.id }}"></td>
+                        <td><input type="checkbox" name="seleccionados" value="{{ cobro.id }}" aria-label="Seleccionar cobro de {{ cobro.paciente }} del {{ cobro.fecha }}"></td>
                     </tr>
                     {% empty %}
                     <tr>
@@ -77,15 +79,6 @@
         <button id="generar" class="btn btn-success btn-sm float-end" disabled>Generar</button>
     </form>
 </div>
-
-<script>
-    const checkboxes = document.querySelectorAll('input[name="seleccionados"]');
-    const generarBtn = document.getElementById('generar');
-
-    checkboxes.forEach(checkbox => {
-        checkbox.addEventListener('change', () => {
-            generarBtn.disabled = !Array.from(checkboxes).some(chk => chk.checked);
-        });
-    });
-</script>
 {% endblock %}
+
+{% block scripts %}<script src="{% static 'js/seleccion_cobros.js' %}"></script>{% endblock %}

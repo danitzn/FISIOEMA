@@ -1,9 +1,11 @@
 {% extends 'base_administrativo.html' %}
+{% block title %}Agendar Turno · FISIOEMA{% endblock %}
 {% load static %}
 {% block content %}
 <h2 class="mb-4">Agendar Turno</h2>
-<form method="post" class="bg-white p-4 rounded-lg shadow-md">
+<form method="post" class="bg-white p-4 rounded-lg shadow-md" id="agendamiento-form" data-sesiones-url="{% url 'obtener_sesiones' %}">
     {% csrf_token %}
+    {% include 'partials/form_errors.html' %}
     <div class="row g-3">
         <div class="col-md-6">
             <label for="id_profesional" class="form-label">Profesional</label>
@@ -81,33 +83,6 @@
         </div>
     {% endif %}
 </form>
-
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const pacienteField = document.getElementById('id_paciente');
-        const servicioField = document.getElementById('id_servicio');
-        const referenciaSesionField = document.getElementById('id_referencia_sesion');
-
-        async function actualizarSesiones() {
-            const paciente = pacienteField.value;
-            const servicio = servicioField.value;
-
-            if (paciente && servicio) {
-                const response = await fetch(`/obtener_sesiones/?paciente=${paciente}&servicio=${servicio}`);
-                const sesiones = await response.json();
-
-                referenciaSesionField.innerHTML = '<option value="">---------</option>';
-                sesiones.forEach(sesion => {
-                    const option = document.createElement('option');
-                    option.value = sesion.id;
-                    option.textContent = sesion.nombre;
-                    referenciaSesionField.appendChild(option);
-                });
-            }
-        }
-
-        pacienteField.addEventListener('change', actualizarSesiones);
-        servicioField.addEventListener('change', actualizarSesiones);
-    });
-</script>
 {% endblock %}
+
+{% block scripts %}<script src="{% static 'js/agendamiento_form.js' %}"></script>{% endblock %}

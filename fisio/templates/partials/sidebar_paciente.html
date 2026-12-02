@@ -1,0 +1,6 @@
+<li><a href="{% url 'profesional_list_paciente' %}"><span class="icon" aria-hidden="true">👤</span> Profesionales</a></li>
+<li><a href="{% url 'servicio_list_paciente' %}"><span class="icon" aria-hidden="true">💵</span> Tarifas</a></li>
+<li><a href="{% url 'horario_list_paciente'%}"><span class="icon" aria-hidden="true">📅</span> Horario de atención</a></li>
+{% if user.is_staff %}
+<li><a href="{% url 'admin:index' %}"><span class="icon" aria-hidden="true">⚙️</span> Configuración</a></li>
+{% endif %}

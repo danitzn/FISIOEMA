@@ -1,0 +1,8 @@
+<li><a href="{% url 'profesional_list_prof' %}"><span class="icon" aria-hidden="true">👤</span> Profesionales</a></li>
+<li><a href="{% url 'paciente_list_prof' %}"><span class="icon" aria-hidden="true">👥</span> Pacientes</a></li>
+<li><a href="{% url 'agendamiento_list_prof' %}"><span class="icon" aria-hidden="true">🗓️</span> Agendamientos</a></li>
+<li><a href="{% url 'horario_list_prof' %}"><span class="icon" aria-hidden="true">📅</span> Horario de atención</a></li>
+<li><a href="{% url 'area_list_prof' %}"><span class="icon" aria-hidden="true">🗺️</span> Áreas</a></li>
+{% if user.is_staff %}
+<li><a href="{% url 'admin:index' %}"><span class="icon" aria-hidden="true">⚙️</span> Configuración</a></li>
+{% endif %}

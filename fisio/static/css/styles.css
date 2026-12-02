@@ -62,9 +62,12 @@ input {
     transition: border-color 0.3s ease;
 }
 
-input:focus {
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
     border-color: var(--lila-claro);
-    outline: none;
+    outline: 2px solid var(--lila-oscuro);
+    outline-offset: 2px;
 }
 
 /* Estilo para los formularios */
@@ -88,4 +91,10 @@ img {
 
 img:hover {
     transform: scale(1.05);
+}
+
+/* FullCalendar: que los enlaces internos no hereden el azul subrayado */
+.fc a {
+    color: inherit;
+    text-decoration: none;
 }

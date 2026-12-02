@@ -1,4 +1,5 @@
-{% extends 'dashboard_profesional.html' %}
+{% extends 'base_profesional.html' %}
+{% block title %}Agendar Turno · FISIOEMA{% endblock %}
 {% load static %}
 
 {% block content %}
@@ -6,6 +7,7 @@
 
 <form method="post" class="bg-white p-4 rounded-lg shadow-md">
     {% csrf_token %}
+    {% include 'partials/form_errors.html' %}
     
     <div class="row g-3">
         <div class="col-md-6">
@@ -43,16 +45,5 @@
     <div class="d-grid gap-2 mt-3">
         <button type="submit" class="btn btn-primary">Agendar</button>
     </div>
-
-    <!-- Mostrar mensajes de error o informativos -->
-    {% if messages %}
-        <ul class="messages mt-3">
-            {% for message in messages %}
-                <li {% if message.tags %} class="alert {{ message.tags }}" {% endif %}>
-                    {{ message }}
-                </li>
-            {% endfor %}
-        </ul>
-    {% endif %}
 </form>
 {% endblock %}
